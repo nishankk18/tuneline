@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, lint and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      # Compiling is the type check; lint fails on errors; unit tests use recorded fixtures, no network.
+      - name: Build, lint and unit tests
+        run: ./gradlew assembleRelease lintDebug testDebugUnitTest --stacktrace
+      - name: Demo provider self-check
+        run: python3 tools/demo/demo_provider.py --check
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports
+          path: |
+            app/build/reports/
+            app/build/test-results/
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: tuneline-apk
+          path: app/build/outputs/apk/release/app-release.apk
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      # Only what ships in the APK, not build tooling or test libraries.
+      - name: Lock the release dependencies
+        run: ./gradlew :app:dependencies --configuration releaseRuntimeClasspath --write-locks --quiet
+      - name: Scan for known vulnerabilities
+        uses: google/osv-scanner-action/osv-scanner-action@v2.7.1
+        with:
+          scan-args: |-
+            --lockfile=app/gradle.lockfile

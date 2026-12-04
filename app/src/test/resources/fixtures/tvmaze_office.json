@@ -1,0 +1,37 @@
+{
+ "id": 526,
+ "name": "The Office",
+ "premiered": "2005-03-24",
+ "genres": [
+  "Comedy"
+ ],
+ "runtime": 30,
+ "averageRuntime": 30,
+ "rating": {
+  "average": 8.5
+ },
+ "image": {
+  "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/481/1204342.jpg",
+  "original": "https://static.tvmaze.com/uploads/images/original_untouched/481/1204342.jpg"
+ },
+ "summary": "<p>Steve Carell stars in <b>The Office</b>, a fresh and funny mockumentary-style glimpse into the daily interactions of the eccentric workers at the Dunder Mifflin paper supply company. Based on the smash-hit British series of the same name and adapted for American Television by Greg Daniels, this fast-paced comedy parodies contemporary American water-cooler culture. Earnest but clueless regional manager Michael Scott believes himself to be an exceptional boss and mentor, but actually receives more eye-rolls than respect from his oddball staff.</p>",
+ "_embedded": {
+  "cast": [
+   {
+    "person": {
+     "name": "Rainn Wilson"
+    }
+   },
+   {
+    "person": {
+     "name": "John Krasinski"
+    }
+   },
+   {
+    "person": {
+     "name": "Leslie David Baker"
+    }
+   }
+  ]
+ }
+}

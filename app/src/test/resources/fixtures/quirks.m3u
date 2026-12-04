@@ -1,0 +1,17 @@
+﻿#EXTM3U url-tvg="http://epg.example.com/a.xml.gz,http://epg.example.com/b.xml" catchup="shift" catchup-days="5"
+#EXTINF:-1 tvg-id="bbc1.uk" tvg-name="BBC One" tvg-logo="http://logo/bbc1.png" group-title="UK, News",BBC One, HD
+#EXTVLCOPT:http-user-agent=MyAgent/1.0
+#EXTVLCOPT:http-referrer=http://ref.example.com/
+http://stream.example.com/bbc1.m3u8
+#EXTINF:-1 tvg-id="" group-title="Sports" catchup="flussonic" catchup-days="3",Sky Sports
+http://fs.example.com/sky/index.m3u8?token=abc|User-Agent=Kodi%2F20&Referer=http://kodi
+#EXTINF:-1,No Group Channel
+#EXTGRP:Misc
+http://stream.example.com/nogroup.ts
+#EXTINF:-1 tvg-logo="http://p/m.jpg" group-title="VOD | Action",Die Hard (1988)
+http://xtream.example.com:8080/movie/u/p/123.mkv
+#EXTINF:-1 group-title="Series | Drama",Breaking Bad S01E02
+http://xtream.example.com:8080/series/u/p/456.mp4
+#KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
+#EXTINF:-1 group-title="DRM",Encrypted
+http://drm.example.com/manifest.mpd

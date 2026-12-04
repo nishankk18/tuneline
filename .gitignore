@@ -1,0 +1,23 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+*.keystore
+*.jks
+/app/release/
+# Secrets and local state
+.env*
+keystore.properties
+*.p12
+# Build and test output
+*.apk
+*.aab
+*.hprof
+.cxx/
+# Written in CI for the dependency audit
+/app/gradle.lockfile
+/settings-gradle.lockfile

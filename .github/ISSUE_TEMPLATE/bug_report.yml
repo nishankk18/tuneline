@@ -1,0 +1,56 @@
+name: Bug report
+description: Something doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Never paste playlist links, portal addresses, usernames, passwords or MAC addresses** — they are your provider login.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+      placeholder: "On the TV Guide, pressing OK on a past programme…"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Movies
+        2. …
+    validations:
+      required: true
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Playlist type
+      options:
+        - STB portal (MAC)
+        - Xtream Codes
+        - M3U playlist
+        - Free TV
+        - Demo provider
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: TV or box
+      placeholder: "Google TV Streamer, Android 14"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tuneline version or commit
+      description: Settings → About shows the version.
+      placeholder: "0.1.0"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (optional)
+      description: "`adb logcat -d | grep -E 'Player|Tuneline'`. Remove any links or logins before pasting."
+      render: text

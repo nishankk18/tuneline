@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest an idea for Tuneline.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would it solve?
+      description: Describe what you're trying to do and what gets in the way today.
+      placeholder: "When I watch two channels in multi-view, I can't…"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How you'd like it to work with a TV remote.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you've tried instead? (optional)

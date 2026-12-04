@@ -1,0 +1,4 @@
+<resources>
+    <!-- Launcher icon background behind the red mark. -->
+    <color name="brand">#FF121216</color>
+</resources>

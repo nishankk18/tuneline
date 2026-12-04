@@ -1,0 +1,36 @@
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 4 * * 1"
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  analyze:
+    name: Analyze (Java/Kotlin)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: java-kotlin
+          build-mode: manual
+      # A real compile (no build cache, Kotlin in-process) so CodeQL sees every source file.
+      - name: Build
+        run: ./gradlew clean assembleDebug --no-build-cache -Pkotlin.compiler.execution.strategy=in-process
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:java-kotlin
+          # Code scanning results can only be uploaded once the repository is public.
+          upload: ${{ github.event.repository.private && 'never' || 'always' }}
